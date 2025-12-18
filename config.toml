@@ -1,0 +1,28 @@
+[core]
+workspace_base = "/opt/workspace_base"
+debug = false
+
+[network]
+enable_internet = true
+
+[llm]
+# 1. EL MODELO:
+# Usamos el prefijo 'openai/' para que OpenHands use el protocolo estándar.
+# Después de la barra, pon el ID real del modelo que tu Gateway enviará a OpenRouter.
+# Ejemplo: "anthropic/claude-3.5-sonnet" o "meta-llama/llama-3.1-70b-instruct"
+model = "openai/ollama/qwen2.5-coder:32b"
+
+# 2. TU GATEWAY (tbk-llm-gw):
+# Apuntamos a la IP de tu servidor donde corre el binario 'server' de Go.
+# IMPORTANTE: No olvides el "/v1" al final, ya que tu 'routes.go' define el grupo 'api.Group("/v1")'.
+base_url = "http://localhost:8080/v1"
+
+# 3. TU CLAVE (tbk-...):
+# Esta clave pasa por tu middleware 'AuthMiddleware' en 'middleware.go'.
+api_key = "tbk-a9c6d3db3847eb6d5db325913d3923e2cd18d22259c1f5859f5f4aaa809febd6"
+
+# Opcional: Ajusta la temperatura si quieres respuestas más creativas o precisas
+temperature = 0.0
+
+[agent]
+default_agent = "CodeActAgent"
